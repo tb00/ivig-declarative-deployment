@@ -4,6 +4,7 @@
 
 sha1sum -c - << 'EOF' || exit 1
 69175392b3a0018031435e217f5062a25f04ee66  work/processOptions.sh
+e95627dba8dd10970f73b41a7b47fee91b9a8a8e  work/initIMContainer.sh
 c9a137d7ecaa05d59f97d9eae2d6abf3c1982d37  work/DBPurge.sh
 79f1ee3ee8205fbd5a14ea11c2709c9ee8252442  opt/ibm/wlp/usr/servers/defaultServer/jvm.options
 64bb1aa55ef8eb1373eaefa5931378b956b32cb3  work/migrateKeystore.sh
@@ -15,6 +16,10 @@ EOF
 
 sed -i -e '49r /dev/stdin' -e '49d' work/processOptions.sh << 'EOF'
 	PASSWORD=$(/opt/ibm/wlp/bin/securityUtility encode --encoding=aes --base64Key="$WLP_AES_ENCRYPTION_KEY" "${PASSWORD_CLEAR:-$PASSWORD}")
+EOF
+
+sed -i -e '489r /dev/stdin' -e '489d' work/initIMContainer.sh << 'EOF'
+[[ "$1" = "batch" ]] || tail -f /dev/null
 EOF
 
 sed -i -e '$s/-Xmx[0-9]\+m/-Xmx4096m/' work/DBPurge.sh

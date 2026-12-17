@@ -63,6 +63,10 @@ sed -i -e '33r /dev/stdin' -e '33d' work/processOptions.sh << 'EOF'
 				USERNAME="${VALUE:-$LIBERTYMETRICS_USERNAME}"
 EOF
 
+sed -i -e '474r /dev/stdin' -e '474d' work/initIMContainer.sh << 'EOF'
+[[ "$1" = "batch" ]] || tail -f /dev/null
+EOF
+
 sed -i -e '456r /dev/stdin' -e '456d' work/initIMContainer.sh << 'EOF'
 			cp "${CUSTOMDIR}/restExtensionJars/"*.jar "${RESTEXTENSION}/lib"
 EOF
