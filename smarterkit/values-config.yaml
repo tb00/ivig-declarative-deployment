@@ -7,6 +7,8 @@ general:
     deployDb: true
     deployLdap: true
     deployIsvart: false
+    # EXTRA: deploy jobs to be executed on a repeating schedule (K8s CronJob)
+    deployJobs: false
     # EXTRA: external secrets toggled selectively, see documentation for details
     externalSecret:
       extcreds: false
@@ -140,6 +142,21 @@ server:
 #  server:
 #  namespace:
 #  caProvider:
+
+# EXTRA: jobs to be executed on a repeating schedule (K8s CronJob)
+#jobs:
+#  # example: execute DBPurge daily at 3am to clean up data older than 90 days
+#  dbpurge:
+#    schedule: "0 3 * * *"
+#    suspend: false
+#    timeout: 3600 #activeDeadlineSeconds
+#    command: "/work/DBPurge.sh -age 90 -workflow true -audit true -recon true"
+#  # example: refresh access catalog and config data daily at 6am 
+#  syncdata:
+#    schedule: "0 5 * * *"
+#    suspend: false
+#    timeout: 3600
+#    command: "/work/syncISIMData.sh -syncOption Maintenance -dataType ALL"
 
 # EXTRA: dynamic metadata injection (find details in documentation)
 #extra:
