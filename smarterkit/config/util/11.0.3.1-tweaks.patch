@@ -4,6 +4,7 @@
 
 sha1sum -c - << 'EOF' || exit 1
 3183b4de43d0803d0d23ea739f5d000cc31eeb68  work/processOptions.sh
+dc1954b446d89e7f3ab2ec329072f10f626577fa  work/initIMContainer.sh
 c9a137d7ecaa05d59f97d9eae2d6abf3c1982d37  work/DBPurge.sh
 79f1ee3ee8205fbd5a14ea11c2709c9ee8252442  opt/ibm/wlp/usr/servers/defaultServer/jvm.options
 EOF
@@ -21,6 +22,10 @@ EOF
 
 sed -i -e '36r /dev/stdin' -e '36d' work/processOptions.sh << 'EOF'
 				PASSWORD=$VALUE
+EOF
+
+sed -i -e '489r /dev/stdin' -e '489d' work/initIMContainer.sh << 'EOF'
+[[ "$1" = "batch" ]] || tail -f /dev/null
 EOF
 
 sed -i -e '$s/-Xmx[0-9]\+m/-Xmx4096m/' work/DBPurge.sh
